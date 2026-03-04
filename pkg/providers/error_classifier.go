@@ -159,6 +159,8 @@ func classifyByStatus(status int) FailoverReason {
 	switch {
 	case status == 401 || status == 403:
 		return FailoverAuth
+	case status == 404:
+		return FailoverAuth // model not found — skip and try next candidate
 	case status == 402:
 		return FailoverBilling
 	case status == 408:
